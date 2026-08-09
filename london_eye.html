@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HelenFox — London Journey Deluxe</title>
+<style>
+:root{
+  --ink:#173664;--navy:#123b78;--navy2:#082952;--sky:#7fd7ff;--sky2:#e8f7ff;
+  --cream:#fff8e7;--paper:#fffdf5;--red:#e92d3a;--red2:#bf1d29;--purple:#7a43cc;
+  --blue:#309be9;--gold:#ffc83d;--green:#54b86a;--muted:#dce6f0;
+  --shadow:0 18px 45px rgba(23,54,100,.22);--soft:0 8px 20px rgba(23,54,100,.14)
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,ui-rounded,"Trebuchet MS",Arial,sans-serif;color:var(--ink)}
+body{background:linear-gradient(#75d0ff 0 56%,#eaf8ff 56% 67%,#bddd95 67%);overflow-x:hidden}
+button{font:inherit}
+.app{min-height:100vh;position:relative}
+.bg-cloud{position:fixed;background:white;border-radius:999px;opacity:.86;filter:drop-shadow(0 5px 8px rgba(0,0,0,.06));z-index:-3}
+.bg-cloud:before,.bg-cloud:after{content:"";position:absolute;background:white;border-radius:50%}
+.cloud1{width:160px;height:48px;top:80px;left:-200px;animation:drift 30s linear infinite}
+.cloud1:before{width:72px;height:72px;left:22px;top:-34px}.cloud1:after{width:90px;height:90px;right:8px;top:-47px}
+.cloud2{width:125px;height:38px;top:185px;left:-150px;animation:drift 38s 8s linear infinite}
+.cloud2:before{width:58px;height:58px;left:15px;top:-27px}.cloud2:after{width:70px;height:70px;right:8px;top:-36px}
+@keyframes drift{to{transform:translateX(calc(100vw + 450px))}}
+
+.top{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px clamp(14px,4vw,46px) 8px;position:relative;z-index:10
+}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-badge{width:58px;height:58px;border-radius:18px;background:var(--cream);box-shadow:var(--soft);display:grid;place-items:center}
+.logo-text{font-weight:1000;line-height:.92;color:var(--navy)}
+.logo-text span{display:block;color:var(--red);font-size:13px;letter-spacing:1.1px}
+.top-actions{display:flex;gap:8px}
+.iconbtn{
+  border:0;border-radius:16px;background:rgba(255,248,231,.96);box-shadow:var(--soft);color:var(--navy);
+  font-weight:1000;padding:10px 14px;cursor:pointer
+}
+.hero-title{text-align:center;margin:6px auto 18px;width:min(900px,94vw)}
+.hero-title .mini{font-size:clamp(15px,2vw,22px);font-weight:1000;letter-spacing:1.4px}
+.hero-title h1{margin:3px 0;font-size:clamp(46px,8vw,94px);line-height:.86;color:var(--red);text-shadow:0 5px 0 #fff,0 9px 0 rgba(130,25,35,.15)}
+.hero-title h1 .blue{color:var(--navy)}
+.hero-title p{font-weight:900;font-size:clamp(15px,2vw,21px);margin:10px 0}
+
+.view{display:none}.view.active{display:block}
+.hub{
+  width:min(1460px,96vw);margin:0 auto 34px;display:grid;grid-template-columns:260px 1fr 220px;gap:18px;align-items:start
+}
+.panel{background:rgba(255,248,231,.96);border:6px solid #fff;border-radius:30px;box-shadow:var(--shadow)}
+.journey,.badges{padding:16px}
+.journey h2,.badges h2{margin:0 0 12px;text-align:center;font-size:21px}
+.stop{display:grid;grid-template-columns:50px 1fr 34px;gap:8px;align-items:center;padding:9px 0;position:relative}
+.stop:not(:last-child):after{content:"";position:absolute;left:24px;top:55px;height:34px;border-left:3px dashed rgba(18,59,120,.55)}
+.stop-icon{width:50px;height:50px;border-radius:50%;background:#fff;border:3px solid #dce5ef;display:grid;place-items:center}
+.stop-name{font-size:13px;font-weight:1000}
+.check{width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid #d8e0e8;display:grid;place-items:center;font-weight:1000}
+.check.done{background:var(--green);color:#fff;border-color:#fff}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.game-card{overflow:hidden;position:relative;transition:.22s transform;background:rgba(255,248,231,.96);border:6px solid #fff;border-radius:30px;box-shadow:var(--shadow)}
+.game-card:hover{transform:translateY(-7px)}
+.card-band{padding:9px;text-align:center;color:#fff;font-weight:1000;letter-spacing:.6px}
+.gc1 .card-band{background:var(--blue)}.gc2 .card-band{background:var(--red)}.gc3 .card-band{background:var(--purple)}
+.card-art{height:215px;background:linear-gradient(#dff5ff,#fff);display:grid;place-items:center;padding:12px}
+.card-copy{text-align:center;padding:13px 14px 18px}
+.card-copy h3{font-size:25px;line-height:1;margin:4px 0 9px}.card-copy p{font-weight:800;min-height:45px}
+.play{
+  border:0;border-radius:17px;padding:12px 25px;color:#fff;font-weight:1000;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.17)
+}
+.gc1 .play{background:var(--blue)}.gc2 .play{background:var(--red)}.gc3 .play{background:var(--purple)}
+.badge-count{background:var(--purple);color:#fff;font-weight:1000;font-size:24px;border-radius:14px;padding:8px;margin:10px 0}
+.badge-row{display:flex;justify-content:center;gap:8px}
+.mini-badge{width:48px;height:48px;border-radius:50%;background:#e5e8ed;border:3px solid #fff;display:grid;place-items:center;filter:grayscale(1);opacity:.55}
+.mini-badge.on{background:linear-gradient(#ffe372,#f2b20a);filter:none;opacity:1}
+.route{grid-column:1/-1;padding:12px 18px;display:flex;align-items:center;justify-content:center;gap:11px;flex-wrap:wrap}
+.route-node{display:flex;align-items:center;gap:7px;font-weight:1000}.route-circle{width:55px;height:55px;border-radius:50%;display:grid;place-items:center;background:#fff;border:4px solid #dde6ef}
+.route-node.done .route-circle{border-color:var(--green);box-shadow:0 0 0 4px rgba(84,184,106,.18)}
+.arrow{font-size:25px;font-weight:1000;color:var(--navy)}
+
+.game-shell{width:min(1400px,96vw);margin:0 auto 32px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.game-stage,.game-task{padding:18px;min-height:610px;position:relative;overflow:hidden}
+.game-task{min-height:auto}
+.section-title{text-align:center;font-size:25px;font-weight:1000;margin:2px 0 12px}
+.progress-pill{display:inline-block;background:var(--navy);color:#fff;border-radius:14px;padding:9px 14px;font-weight:1000;box-shadow:0 5px 0 rgba(0,0,0,.17)}
+.task-card{background:#fff;border-radius:24px;padding:20px;box-shadow:var(--soft);margin-top:12px}
+.task-card h3{font-size:clamp(24px,3vw,36px);line-height:1.08;margin:5px 0 16px}
+.answers{display:grid;gap:10px}
+.answer{border:4px solid #e3ebf3;background:#f8fcff;border-radius:17px;padding:13px 14px;text-align:left;font-size:17px;font-weight:1000;color:var(--navy);cursor:pointer}
+.answer.correct{background:#e6f8ea;border-color:var(--green)}.answer.wrong{background:#ffe8eb;border-color:var(--red)}
+.feedback{display:none;margin-top:12px;background:#fff2c8;border-radius:14px;padding:11px 13px;font-weight:900}
+.next{display:none;margin-top:13px;border:0;border-radius:17px;background:var(--navy);color:#fff;padding:11px 19px;font-weight:1000;cursor:pointer}
+.speech{position:absolute;left:105px;right:18px;bottom:28px;background:#fff;border:3px solid #ead9b5;border-radius:19px;padding:11px 14px;font-weight:1000;min-height:58px;z-index:8}
+.fox-holder{position:absolute;left:18px;bottom:15px;z-index:8;animation:bob 2.3s ease-in-out infinite;filter:drop-shadow(0 8px 7px rgba(0,0,0,.15))}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+
+/* Tower Bridge */
+.bridge-scene{background:linear-gradient(#bcecff 0 60%,#62b9e8 60%);border-radius:24px;height:495px;position:relative;overflow:hidden}
+.tb-tower{position:absolute;bottom:120px;width:128px;height:265px;background:linear-gradient(90deg,#eceee8,#cfd4ce 50%,#f6f5ef);border:6px solid #fff;border-radius:9px;box-shadow:0 9px 20px rgba(0,0,0,.15)}
+.tb-left{left:7%}.tb-right{right:7%}
+.tb-roof{position:absolute;left:50%;top:-62px;transform:translateX(-50%);width:92px;height:68px;background:linear-gradient(#63a8d7,#2d75a9);clip-path:polygon(50% 0,100% 45%,88% 100%,12% 100%,0 45%);filter:drop-shadow(0 4px 0 #fff)}
+.tb-window{position:absolute;width:25px;height:38px;background:#6bc3ef;border:4px solid #fff;border-radius:11px 11px 5px 5px}
+.tb-window.w1{left:20px;top:75px}.tb-window.w2{right:20px;top:75px}.tb-window.w3{left:20px;top:155px}.tb-window.w4{right:20px;top:155px}
+.tb-walk{position:absolute;left:calc(7% + 122px);right:calc(7% + 122px);top:145px;height:30px;background:#61a8d4;border:6px solid #fff;border-radius:8px}
+.tb-roadL,.tb-roadR{position:absolute;bottom:120px;height:50px;width:29%;background:#5b7087;border:6px solid #fff;transform-origin:center bottom;transition:1.15s}
+.tb-roadL{left:24%}.tb-roadR{right:24%}.bridge-scene.open .tb-roadL{transform:rotate(-32deg)}.bridge-scene.open .tb-roadR{transform:rotate(32deg)}
+.hotspot{position:absolute;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#fff;border:5px solid var(--gold);box-shadow:0 0 0 6px rgba(255,200,61,.22);font-weight:1000;cursor:pointer;animation:pulse 1.7s infinite}
+.hotspot.done{background:var(--green);border-color:#fff;color:#fff;animation:none}
+@keyframes pulse{50%{transform:scale(1.11)}}
+.hs1{left:15%;top:40%}.hs2{right:15%;top:35%}.hs3{left:47%;top:25%}.hs4{left:37%;top:54%}.hs5{right:31%;top:51%}
+.ship{position:absolute;bottom:25px;left:-150px;width:115px;height:60px;transition:4.8s linear}.ship.go{left:calc(100% + 100px)}
+.keys{display:flex;gap:7px;justify-content:center;margin:10px 0}.keyslot{width:42px;height:42px;border-radius:50%;background:#e2e6ea;border:3px solid #fff;display:grid;place-items:center;filter:grayscale(1);opacity:.55}.keyslot.on{background:linear-gradient(#ffe36d,#f1b20a);filter:none;opacity:1}
+
+/* Bus */
+.bus-map{height:495px;border-radius:24px;background:linear-gradient(#dff5ff 0 70%,#9fd07e 70%);position:relative;overflow:hidden}
+.bus-route{position:absolute;left:10%;right:10%;top:16%;bottom:16%;border:5px dashed rgba(18,59,120,.55);border-radius:44% 56% 48% 52%;transform:rotate(-4deg)}
+.bus-stop{position:absolute;width:62px;height:62px;border-radius:50%;background:#fff;border:4px solid #dce5ef;display:grid;place-items:center}.bus-stop.done{border-color:var(--green);box-shadow:0 0 0 5px rgba(84,184,106,.18)}
+.bs1{left:15%;top:22%}.bs2{right:14%;top:24%}.bs3{right:13%;top:53%}.bs4{left:17%;top:58%}.bs5{left:44%;bottom:12%}
+.bus{position:absolute;left:12%;top:39%;transition:.9s cubic-bezier(.2,.8,.2,1);z-index:5;filter:drop-shadow(0 8px 6px rgba(0,0,0,.15))}
+.starscore{text-align:center;font-size:25px;letter-spacing:5px;margin-top:12px}
+
+/* Memory */
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.mem{aspect-ratio:.78;perspective:900px;cursor:pointer}.mem-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:.42s}.mem.flip .mem-inner,.mem.matched .mem-inner{transform:rotateY(180deg)}
+.mem-face{
+position:absolute;inset:0;border-radius:20px;border:5px solid #fff;backface-visibility:hidden;
+box-shadow:0 9px 0 rgba(50,31,91,.17),0 14px 20px rgba(23,54,100,.18);
+display:flex;align-items:center;justify-content:center;overflow:hidden
+}
+.mem-front{
+background:
+radial-gradient(circle at 25% 20%,rgba(255,255,255,.24) 0 7%,transparent 7.5%),
+linear-gradient(145deg,#aa67ef,#7b43cd 55%,#5726a6)
+}
+.mem-front:before{content:"LONDON";position:absolute;top:13px;color:#fff7bd;font-size:10px;font-weight:1000;letter-spacing:1.3px}
+.mem-front:after{content:"★";font-size:46px;color:#ffd64c;filter:drop-shadow(0 4px 0 rgba(81,37,140,.35))}
+
+.mem-back{
+background:radial-gradient(circle at 78% 16%,rgba(255,220,80,.24) 0 9%,transparent 9.5%),linear-gradient(#fff,#fff7dc);
+transform:rotateY(180deg);flex-direction:column;padding:7px;text-align:center
+}
+.mem-back strong{font-size:12px;margin-top:5px}
+.wheel-wrap{
+height:455px;display:grid;place-items:center;position:relative;border-radius:24px;overflow:hidden;
+background:
+radial-gradient(circle at 76% 16%,#fff7bd 0 5%,rgba(255,247,189,.18) 5.5%,transparent 15%),
+linear-gradient(#284d88 0 57%,#173968 57% 72%,#174b75 72% 100%);
+box-shadow:inset 0 0 0 5px rgba(255,255,255,.5)
+}
+.wheel-wrap:before{content:"LONDON AT NIGHT";position:absolute;left:16px;top:15px;background:#7a43cc;color:#fff;border:4px solid #fff;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:1000;letter-spacing:.7px;z-index:8}
+.wheel-wrap:after{content:"✦   ✧   ✦";position:absolute;right:18px;top:17px;color:#fff6a7;font-size:24px;letter-spacing:6px}
+.wheel{
+width:min(390px,82%);aspect-ratio:1;border:8px solid #d7efff;border-radius:50%;position:relative;transition:.5s;
+filter:drop-shadow(0 0 12px rgba(151,218,255,.35))
+}
+.wheel.spin{animation:spin 8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.spoke{position:absolute;left:50%;top:50%;width:47%;height:3px;background:#d5e0eb;transform-origin:left center}
+.cabin{
+position:absolute;width:55px;height:41px;border-radius:14px;background:linear-gradient(#eaf1f6,#bdcbd6);
+border:4px solid #fff;display:grid;place-items:center;font-weight:1000;color:#8093a4;
+box-shadow:0 7px 0 rgba(4,24,48,.18),0 10px 18px rgba(0,0,0,.22);transition:.35s
+}
+.cabin.on{
+background:linear-gradient(145deg,#ffe96f,#ffb92e 45%,#9d58e6 46%,#7133bd);
+color:#fff;box-shadow:0 0 0 4px #fff,0 0 30px rgba(255,218,65,.95),0 8px 16px rgba(0,0,0,.25);
+transform:scale(1.08)
+}
+.cab1{left:50%;top:-4%;transform:translateX(-50%)}.cab2{right:0;top:23%}.cab3{right:0;bottom:23%}.cab4{left:50%;bottom:-4%;transform:translateX(-50%)}.cab5{left:0;bottom:23%}.cab6{left:0;top:23%}
+.hubdot{position:absolute;left:50%;top:50%;width:26px;height:26px;border-radius:50%;background:#fff;border:7px solid #b7c9db;transform:translate(-50%,-50%)}
+
+/* Passport */
+.night{background:linear-gradient(#102d62,#0b2148);min-height:calc(100vh - 90px);padding:15px 0 38px}
+.pass-shell{width:min(1180px,94vw);margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
+.passport{background:linear-gradient(145deg,#a91b2c,#d12a3a);border:8px solid #fff;border-radius:34px;box-shadow:var(--shadow);padding:25px}
+.pass-head{text-align:center;color:#fff}.pass-head h2{color:var(--gold);font-size:42px;margin:5px 0}.pass-head p{font-weight:1000}
+.pass-inner{margin-top:18px;background:var(--cream);border:5px solid rgba(255,255,255,.8);border-radius:24px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pass-photo{background:linear-gradient(#dff5ff,#fff);border-radius:18px;display:grid;place-items:center;min-height:230px}
+.detail{border-bottom:2px dashed #c7b998;padding:7px 0}.detail span{display:block;font-size:11px;color:#8b7a5e;font-weight:1000}.detail strong{font-size:17px}
+.stamps{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stamp{background:#fff;border:3px dashed #c6b48a;border-radius:17px;padding:12px;text-align:center;font-weight:1000}
+.pass-side{background:var(--cream);border:7px solid #fff;border-radius:34px;box-shadow:var(--shadow);padding:22px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.pass-side h3{font-size:33px;color:var(--purple);margin:7px 0}.pass-side p{font-weight:900;line-height:1.35}
+.actioncol{display:grid;gap:9px;margin-top:10px}.actioncol button{border:0;border-radius:17px;padding:12px;color:#fff;font-weight:1000;cursor:pointer}.purple{background:var(--purple)}.red{background:var(--red)}.blue{background:var(--blue)}
+
+.overlay{position:fixed;inset:0;background:rgba(8,28,58,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:40}.overlay.show{display:flex}
+.modal{width:min(560px,94vw);background:linear-gradient(#fffdf2,#fff1c2);border:8px solid #fff;border-radius:30px;padding:27px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.modal h2{font-size:38px;margin:6px 0;color:var(--purple)}.modal p{font-size:19px;font-weight:900}
+.modal button{border:0;border-radius:17px;padding:12px 20px;background:var(--navy);color:#fff;font-weight:1000;cursor:pointer}
+.toast{position:fixed;left:50%;top:15px;transform:translate(-50%,-120px);background:#fff;border-radius:18px;padding:12px 18px;font-weight:1000;box-shadow:var(--shadow);z-index:60;transition:.3s}.toast.show{transform:translate(-50%,0)}
+.confetti{position:fixed;width:10px;height:18px;top:-30px;z-index:70;border-radius:3px;animation:fall 2.5s linear forwards}@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(720deg)}}
+@media(max-width:1000px){.hub{grid-template-columns:1fr}.games{grid-template-columns:1fr 1fr}.journey{order:2}.badges{order:3}.game-shell{grid-template-columns:1fr}.pass-shell{grid-template-columns:1fr}.pass-side{order:-1}}
+@media(max-width:700px){.games{grid-template-columns:1fr}.memory-grid{gap:7px}.hero-title h1{font-size:50px}.logo-text{display:none}.game-stage{min-height:560px}.pass-inner{grid-template-columns:1fr}.stamps{grid-column:1;grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bg-cloud cloud1"></div><div class="bg-cloud cloud2"></div>
+  <div id="toast" class="toast"></div>
+
+  <div class="top">
+    <div class="logo">
+      <div class="logo-badge" id="foxLogo"></div>
+      <div class="logo-text">HELENFOX<span>LONDON JOURNEY</span></div>
+    </div>
+    <div class="top-actions">
+      <button class="iconbtn" onclick="window.location.href='index.html'">Journey</button>
+      <button class="iconbtn" id="soundBtn" onclick="toggleSound()">Sound on</button>
+    </div>
+  </div>
+
+  <section id="hub" class="view">
+    <div class="hero-title">
+      <div class="mini">PLAY • LEARN • EXPLORE</div>
+      <h1><span class="blue">LET'S EXPLORE</span> LONDON!</h1>
+      <p>Three missions. Three badges. One London Passport.</p>
+    </div>
+
+    <div class="hub">
+      <aside class="panel journey">
+        <h2>OUR JOURNEY</h2>
+        <div class="stop"><div class="stop-icon" id="iBridge"></div><div class="stop-name">Tower Bridge Adventure</div><div id="checkTower" class="check">•</div></div>
+        <div class="stop"><div class="stop-icon" id="iBus"></div><div class="stop-name">Bus Tour Quiz</div><div id="checkBus" class="check">•</div></div>
+        <div class="stop"><div class="stop-icon" id="iEye"></div><div class="stop-name">London Eye Match</div><div id="checkEye" class="check">•</div></div>
+        <div class="stop"><div class="stop-icon" id="iCup"></div><div class="stop-name">London Passport</div><div id="checkPass" class="check">•</div></div>
+      </aside>
+
+      <section class="games">
+        <article class="game-card gc1">
+          <div class="card-band">ADVENTURE</div><div class="card-art" id="artBridge"></div>
+          <div class="card-copy"><h3>TOWER BRIDGE<br>ADVENTURE</h3><p>Find five hidden secrets and open the bridge.</p><button class="play" onclick="startTower()">PLAY</button></div>
+        </article>
+        <article class="game-card gc2">
+          <div class="card-band">QUIZ TIME</div><div class="card-art" id="artBus"></div>
+          <div class="card-copy"><h3>BUS TOUR<br>QUIZ</h3><p>Answer questions and drive across London.</p><button class="play" onclick="startBus()">PLAY</button></div>
+        </article>
+        <article class="game-card gc3">
+          <div class="card-band">MATCH GAME</div><div class="card-art" id="artEye"></div>
+          <div class="card-copy"><h3>LONDON EYE<br>MATCH</h3><p>Match pairs and light up the London Eye.</p><button class="play" onclick="startMemory()">PLAY</button></div>
+        </article>
+      </section>
+
+      <aside class="panel badges">
+        <h2>MY BADGES</h2>
+        <div id="badgeCount" class="badge-count">0 / 3</div>
+        <div class="badge-row"><div id="b1" class="mini-badge"></div><div id="b2" class="mini-badge"></div><div id="b3" class="mini-badge"></div></div>
+        <div style="margin-top:14px;font-weight:900;font-size:13px">Complete all missions to unlock your passport.</div>
+      </aside>
+
+      <section class="panel route">
+        <div id="r1" class="route-node"><div class="route-circle" id="rBridge"></div><span>Tower Bridge</span></div><div class="arrow">→</div>
+        <div id="r2" class="route-node"><div class="route-circle" id="rBus"></div><span>Bus Tour</span></div><div class="arrow">→</div>
+        <div id="r3" class="route-node"><div class="route-circle" id="rEye"></div><span>London Eye</span></div><div class="arrow">→</div>
+        <div id="r4" class="route-node" onclick="openPassport()" style="cursor:pointer"><div class="route-circle" id="rCup"></div><span>London Passport</span></div>
+      </section>
+    </div>
+  </section>
+
+  <section id="tower" class="view">
+    <div class="hero-title"><div class="mini">ADVENTURE</div><h1><span class="blue">TOWER BRIDGE</span></h1><p>Find five secret keys and open the bridge.</p></div>
+    <div class="game-shell">
+      <div class="panel game-stage">
+        <div class="section-title">Find the glowing secret spots</div>
+        <div class="keys" id="towerKeys"></div>
+        <div id="bridgeScene" class="bridge-scene">
+          <div class="tb-tower tb-left"><div class="tb-roof"></div><div class="tb-window w1"></div><div class="tb-window w2"></div><div class="tb-window w3"></div><div class="tb-window w4"></div></div>
+          <div class="tb-tower tb-right"><div class="tb-roof"></div><div class="tb-window w1"></div><div class="tb-window w2"></div><div class="tb-window w3"></div><div class="tb-window w4"></div></div>
+          <div class="tb-walk"></div><div class="tb-roadL"></div><div class="tb-roadR"></div>
+          <div class="hotspot hs1" onclick="openTowerTask(0)">1</div><div class="hotspot hs2" onclick="openTowerTask(1)">2</div><div class="hotspot hs3" onclick="openTowerTask(2)">3</div><div class="hotspot hs4" onclick="openTowerTask(3)">4</div><div class="hotspot hs5" onclick="openTowerTask(4)">5</div>
+          <div id="ship" class="ship"></div>
+        </div>
+        <div class="fox-holder" id="foxTower"></div><div id="towerSpeech" class="speech">Choose any glowing number to start the mission.</div>
+      </div>
+      <div class="panel game-task">
+        <span id="towerProg" class="progress-pill">KEYS 0 / 5</span>
+        <div class="task-card">
+          <div id="towerEmpty" style="min-height:350px;display:grid;place-items:center;text-align:center;font-weight:1000;color:#71839a">Explore the bridge and choose a glowing secret spot.</div>
+          <div id="towerTaskBox" style="display:none">
+            <div style="font-weight:1000;color:var(--blue)">SECRET CHALLENGE</div>
+            <h3 id="towerQ"></h3><div id="towerAnswers" class="answers"></div><div id="towerFeedback" class="feedback"></div>
+            <button id="towerNext" class="next" onclick="closeTowerTask()">BACK TO BRIDGE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="busview" class="view">
+    <div class="hero-title"><div class="mini">QUIZ TIME</div><h1>BUS TOUR <span class="blue">QUIZ</span></h1><p>Correct answer = next stop.</p></div>
+    <div class="game-shell">
+      <div class="panel game-stage">
+        <div class="section-title">Your London route</div>
+        <div class="bus-map">
+          <div class="bus-route"></div>
+          <div class="bus-stop bs1" id="bs1"></div><div class="bus-stop bs2" id="bs2"></div><div class="bus-stop bs3" id="bs3"></div><div class="bus-stop bs4" id="bs4"></div><div class="bus-stop bs5" id="bs5"></div>
+          <div id="busIcon" class="bus"></div>
+        </div>
+        <div class="fox-holder" id="foxBus"></div><div id="busSpeech" class="speech">Ready? The bus is waiting.</div>
+      </div>
+      <div class="panel game-task">
+        <span id="busProg" class="progress-pill">STOP 1 / 5</span>
+        <div class="task-card"><div style="font-weight:1000;color:var(--red)">LONDON CHALLENGE</div><h3 id="busQ"></h3><div id="busAnswers" class="answers"></div><div id="busFeedback" class="feedback"></div><button id="busNext" class="next" onclick="nextBus()">NEXT STOP</button><div id="busStars" class="starscore">☆ ☆ ☆ ☆ ☆</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="memory" class="view active">
+    <div class="hero-title"><div class="mini">MATCH GAME</div><h1><span class="blue">LONDON EYE</span> MATCH</h1><p>Find six London pairs and make the whole London Eye sparkle!</p></div>
+    <div class="game-shell">
+      <div class="panel game-stage">
+        <div class="section-title">Light up the London Eye</div>
+        <div class="wheel-wrap"><div id="wheel" class="wheel">
+          <div class="spoke" style="transform:rotate(0deg)"></div><div class="spoke" style="transform:rotate(30deg)"></div><div class="spoke" style="transform:rotate(60deg)"></div><div class="spoke" style="transform:rotate(90deg)"></div><div class="spoke" style="transform:rotate(120deg)"></div><div class="spoke" style="transform:rotate(150deg)"></div>
+          <div class="cabin cab1">1</div><div class="cabin cab2">2</div><div class="cabin cab3">3</div><div class="cabin cab4">4</div><div class="cabin cab5">5</div><div class="cabin cab6">6</div><div class="hubdot"></div>
+        </div></div>
+        <div class="fox-holder" id="foxMemory"></div><div id="memorySpeech" class="speech">Fox Guide says: find two matching London pictures. Each pair lights one cabin!</div>
+      </div>
+      <div class="panel game-task">
+        <span id="memoryProg" class="progress-pill">PAIRS 0 / 6</span>
+        <div class="task-card"><div id="memoryGrid" class="memory-grid"></div><button class="next" style="display:inline-block;margin-top:14px" onclick="startMemory()">PLAY AGAIN</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="passport" class="view night">
+    <div class="hero-title" style="color:#fff"><div class="mini">MISSION COMPLETE</div><h1 style="color:var(--gold)">LONDON EXPLORER</h1><p>Your official London Passport is ready.</p></div>
+    <div class="pass-shell">
+      <div class="passport">
+        <div class="pass-head"><div id="passCrown" style="width:75px;margin:auto"></div><h2>LONDON PASSPORT</h2><p>OFFICIAL YOUNG EXPLORER</p></div>
+        <div class="pass-inner">
+          <div class="pass-photo" id="foxPassport"></div>
+          <div>
+            <div class="detail"><span>NAME</span><strong id="explorerName">Young Explorer</strong></div>
+            <div class="detail"><span>DESTINATION</span><strong>London, United Kingdom</strong></div>
+            <div class="detail"><span>STATUS</span><strong>London Explorer</strong></div>
+            <div class="detail"><span>BADGES</span><strong>3 / 3</strong></div>
+            <div class="detail"><span>SPECIAL SKILL</span><strong>English + Curiosity</strong></div>
+          </div>
+          <div class="stamps">
+            <div class="stamp"><div id="stampBridge" style="height:56px"></div>TOWER BRIDGE<br>COMPLETED</div>
+            <div class="stamp"><div id="stampBus" style="height:56px"></div>BUS TOUR<br>COMPLETED</div>
+            <div class="stamp"><div id="stampEye" style="height:56px"></div>LONDON EYE<br>COMPLETED</div>
+          </div>
+        </div>
+      </div>
+      <div class="pass-side">
+        <div id="foxTrophy" style="height:150px"></div><h3>Brilliant journey!</h3><p>You explored London, solved challenges and earned every badge.</p>
+        <div class="actioncol"><button class="blue" onclick="setName()">ADD MY NAME</button><button class="purple" onclick="window.location.href='index.html'">VIEW MY BADGES</button><button class="red" onclick="newJourney()">START A NEW JOURNEY</button></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="overlay" class="overlay"><div class="modal"><div id="modalArt" style="height:110px"></div><h2 id="modalTitle">Badge earned!</h2><p id="modalText"></p><button onclick="closeModal()">CONTINUE</button></div></div>
+</div>
+
+<script>
+const svg = {
+fox:`<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9b2f"/><stop offset="1" stop-color="#ef5a20"/></linearGradient></defs><path d="M35 58 18 22l41 18M125 58l17-36-41 18" fill="url(#fur)" stroke="#8d391c" stroke-width="5" stroke-linejoin="round"/><path d="M30 64c0-34 23-50 50-50s50 16 50 50c0 43-19 74-50 74S30 107 30 64Z" fill="url(#fur)" stroke="#8d391c" stroke-width="5"/><path d="M46 83c8 21 20 33 34 33s26-12 34-33c-7 8-17 11-34 11s-27-3-34-11Z" fill="#fff4d7"/><ellipse cx="61" cy="66" rx="7" ry="9" fill="#1a2740"/><ellipse cx="99" cy="66" rx="7" ry="9" fill="#1a2740"/><path d="M80 76c-8 0-12 6-12 10 0 6 6 10 12 10s12-4 12-10c0-4-4-10-12-10Z" fill="#2d2f3d"/><path d="M67 99c7 7 19 7 26 0" fill="none" stroke="#8d391c" stroke-width="5" stroke-linecap="round"/></svg>`,
+bridge:`<svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg"><rect x="22" y="30" width="34" height="60" rx="3" fill="#dfe5e6" stroke="#0b5793" stroke-width="4"/><rect x="124" y="30" width="34" height="60" rx="3" fill="#dfe5e6" stroke="#0b5793" stroke-width="4"/><path d="M15 33 39 10l24 23M117 33l24-23 24 23" fill="#4e99c8" stroke="#0b5793" stroke-width="4"/><rect x="55" y="44" width="70" height="15" rx="3" fill="#64b0dc" stroke="#0b5793" stroke-width="4"/><path d="M0 86h72l18-22 18 22h72" fill="none" stroke="#4f6176" stroke-width="12"/><path d="M0 101h180" stroke="#4cb4e3" stroke-width="18"/></svg>`,
+bus:`<svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg"><rect x="25" y="20" width="130" height="78" rx="14" fill="#e52c37" stroke="#8e1520" stroke-width="5"/><rect x="40" y="33" width="28" height="22" rx="3" fill="#bdeaff"/><rect x="75" y="33" width="28" height="22" rx="3" fill="#bdeaff"/><rect x="110" y="33" width="28" height="22" rx="3" fill="#bdeaff"/><rect x="40" y="64" width="28" height="20" rx="3" fill="#bdeaff"/><rect x="75" y="64" width="28" height="20" rx="3" fill="#bdeaff"/><rect x="110" y="64" width="28" height="20" rx="3" fill="#bdeaff"/><circle cx="55" cy="100" r="12" fill="#26354d"/><circle cx="130" cy="100" r="12" fill="#26354d"/></svg>`,
+eye:`<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg"><circle cx="80" cy="70" r="55" fill="none" stroke="#8fb8d7" stroke-width="6"/><g stroke="#b6cadd" stroke-width="3"><path d="M80 70 80 15M80 70l48-27M80 70l48 27M80 70v55M80 70 32 97M80 70 32 43"/></g><circle cx="80" cy="70" r="8" fill="#fff" stroke="#8fb8d7" stroke-width="5"/><path d="M62 135 80 78l18 57" fill="none" stroke="#8fb8d7" stroke-width="6"/><path d="M48 137h64" stroke="#8fb8d7" stroke-width="7" stroke-linecap="round"/></svg>`,
+cup:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><path d="M35 20h50v23c0 25-14 38-25 38S35 68 35 43V20Z" fill="#ffc83d" stroke="#b97900" stroke-width="5"/><path d="M35 28H20v10c0 13 8 20 20 20M85 28h15v10c0 13-8 20-20 20" fill="none" stroke="#b97900" stroke-width="6"/><path d="M60 81v15M42 105h36" stroke="#b97900" stroke-width="7" stroke-linecap="round"/></svg>`,
+crown:`<svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg"><path d="M15 55 8 20l28 18L60 8l24 30 28-18-7 35H15Z" fill="#ffc83d" stroke="#b97900" stroke-width="5"/><path d="M20 62h80" stroke="#b97900" stroke-width="7" stroke-linecap="round"/></svg>`,
+key:`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="31" r="15" fill="none" stroke="#b97900" stroke-width="8"/><path d="M38 42 66 70M55 59l9-9M61 65l9-9" stroke="#b97900" stroke-width="8" stroke-linecap="round"/></svg>`,
+ship:`<svg viewBox="0 0 140 80" xmlns="http://www.w3.org/2000/svg"><path d="M18 43h104l-14 22H34L18 43Z" fill="#e6eef4" stroke="#315b7d" stroke-width="4"/><rect x="48" y="21" width="47" height="22" rx="4" fill="#fff" stroke="#315b7d" stroke-width="4"/><rect x="58" y="27" width="12" height="9" fill="#79c7ee"/><rect x="76" y="27" width="12" height="9" fill="#79c7ee"/><path d="M72 21V8" stroke="#315b7d" stroke-width="4"/><path d="M72 8 96 16H72Z" fill="#e52c37"/></svg>`
+};
+
+const matchArt={
+  bus:`<svg viewBox="0 0 100 75"><defs><linearGradient id="mb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5a65"/><stop offset=".5" stop-color="#df2938"/><stop offset="1" stop-color="#97141e"/></linearGradient></defs><rect x="9" y="8" width="82" height="53" rx="8" fill="url(#mb)" stroke="#86141d" stroke-width="4"/><g fill="#c8efff"><rect x="18" y="16" width="17" height="14"/><rect x="41" y="16" width="17" height="14"/><rect x="64" y="16" width="17" height="14"/><rect x="18" y="36" width="17" height="13"/><rect x="41" y="36" width="17" height="13"/><rect x="64" y="36" width="17" height="13"/></g><circle cx="27" cy="63" r="8" fill="#25384e"/><circle cx="73" cy="63" r="8" fill="#25384e"/></svg>`,
+  bridge:svg.bridge,
+  eye:svg.eye,
+  crown:svg.crown,
+  phone:`<svg viewBox="0 0 70 90"><defs><linearGradient id="mp" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5b67"/><stop offset=".5" stop-color="#df2938"/><stop offset="1" stop-color="#97131d"/></linearGradient></defs><rect x="14" y="10" width="42" height="72" rx="5" fill="url(#mp)" stroke="#86141d" stroke-width="4"/><path d="M11 16h48L52 5H18Z" fill="#e73542" stroke="#86141d" stroke-width="4"/><rect x="20" y="23" width="30" height="13" fill="#fff8e8"/><g fill="#bceaff"><rect x="20" y="42" width="12" height="14"/><rect x="38" y="42" width="12" height="14"/><rect x="20" y="61" width="12" height="14"/><rect x="38" y="61" width="12" height="14"/></g></svg>`,
+  tea:`<svg viewBox="0 0 100 80"><defs><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8e9f1"/></linearGradient></defs><path d="M18 24h56v30c0 13-10 20-28 20S18 67 18 54Z" fill="url(#mt)" stroke="#426b89" stroke-width="4"/><path d="M74 31h10c12 0 12 20 0 20H74" fill="none" stroke="#426b89" stroke-width="5"/><ellipse cx="46" cy="25" rx="28" ry="8" fill="#f5fbff" stroke="#426b89" stroke-width="4"/><ellipse cx="46" cy="27" rx="20" ry="5" fill="#a66a35"/><path d="M35 14c-7-8 4-9-1-16M52 14c-7-8 4-9-1-16" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/></svg>`
+};
+
+function setSvg(id, markup){const el=document.getElementById(id);if(el)el.innerHTML=markup}
+["foxLogo","foxTower","foxBus","foxMemory","foxPassport"].forEach(id=>setSvg(id,svg.fox));
+setSvg("artBridge",svg.bridge);setSvg("artBus",svg.bus);setSvg("artEye",svg.eye);
+setSvg("iBridge",svg.bridge);setSvg("iBus",svg.bus);setSvg("iEye",svg.eye);setSvg("iCup",svg.cup);
+setSvg("b1",svg.bridge);setSvg("b2",svg.bus);setSvg("b3",svg.eye);
+setSvg("rBridge",svg.bridge);setSvg("rBus",svg.bus);setSvg("rEye",svg.eye);setSvg("rCup",svg.cup);
+setSvg("ship",svg.ship);setSvg("passCrown",svg.crown);setSvg("stampBridge",svg.bridge);setSvg("stampBus",svg.bus);setSvg("stampEye",svg.eye);
+setSvg("foxTrophy",svg.fox+`<div style="position:relative;width:70px;margin:-70px auto 0 90px">${svg.cup}</div>`);
+
+let soundOn=true;
+function toggleSound(){soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"Sound on":"Sound off";if(soundOn)sfx("click")}
+function sfx(type){
+ if(!soundOn)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const ac=window._ac||(window._ac=new A()),now=ac.currentTime;
+ function tone(f,d,v=.035,k="sine",delay=0){const o=ac.createOscillator(),g=ac.createGain();o.type=k;o.frequency.value=f;g.gain.setValueAtTime(v,now+delay);g.gain.exponentialRampToValueAtTime(.001,now+delay+d);o.connect(g);g.connect(ac.destination);o.start(now+delay);o.stop(now+delay+d)}
+ if(type==="click")tone(520,.08,.028,"triangle");
+ if(type==="good"){tone(660,.12);tone(880,.18,.038,"sine",.09)}
+ if(type==="wrong"){tone(220,.12,.025,"sawtooth");tone(180,.15,.02,"sawtooth",.08)}
+ if(type==="win"){[523,659,784,1047].forEach((f,i)=>tone(f,.3,.04,"sine",i*.12))}
+}
+function toast(t){const x=document.getElementById("toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),1900)}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});if(id==="hub")renderHub()}
+function progress(){return{tower:localStorage.getItem("towerBadge")==="earned",bus:localStorage.getItem("busBadge")==="earned",eye:localStorage.getItem("londonEyeBadge")==="earned"}}
+function renderHub(){
+ const p=progress(),arr=[p.tower,p.bus,p.eye],n=arr.filter(Boolean).length;
+ document.getElementById("badgeCount").textContent=n+" / 3";
+ [["Tower",p.tower],["Bus",p.bus],["Eye",p.eye]].forEach(([k,v],i)=>{
+   const c=document.getElementById("check"+k);c.classList.toggle("done",v);c.textContent=v?"✓":"•";
+   document.getElementById("b"+(i+1)).classList.toggle("on",v);document.getElementById("r"+(i+1)).classList.toggle("done",v)
+ });
+ const all=n===3;const c=document.getElementById("checkPass");c.classList.toggle("done",all);c.textContent=all?"✓":"•";document.getElementById("r4").classList.toggle("done",all)
+}
+function confetti(){const cs=["#ffc83d","#e92d3a","#7a43cc","#309be9","#54b86a"];for(let i=0;i<90;i++){const p=document.createElement("div");p.className="confetti";p.style.left=Math.random()*100+"vw";p.style.background=cs[i%cs.length];p.style.setProperty("--dx",(Math.random()*200-100)+"px");p.style.animationDelay=Math.random()*.7+"s";document.body.appendChild(p);setTimeout(()=>p.remove(),3400)}}
+function modal(title,text,art){setSvg("modalArt",art||svg.cup);document.getElementById("modalTitle").textContent=title;document.getElementById("modalText").textContent=text;document.getElementById("overlay").classList.add("show");sfx("win");confetti()}
+function closeModal(){document.getElementById("overlay").classList.remove("show");showView("hub")}
+
+/* Tower */
+const towerTasks=[
+ ["Choose the correct sentence.",["The bridge is over the river.","The bridge is under the river.","The bridge is in the river."],0,"We use OVER because the bridge crosses above the river."],
+ ["Which word best describes Tower Bridge?",["tiny","famous","boring"],1,"Tower Bridge is one of London’s most famous landmarks."],
+ ["Complete the phrase: We can ___ the bridge.",["cross","drink","wear"],0,"We CROSS a bridge when we go from one side to the other."],
+ ["Which sentence is correct?",["There is two towers.","There are two towers.","There are a tower."],1,"Two towers = plural, so we use THERE ARE."],
+ ["What happens when a large ship needs to pass?",["The bridge opens.","The bridge disappears.","The river stops."],0,"Tower Bridge can lift so tall ships can pass."]
+];
+let towerSolved=[],towerActive=-1,towerAnswered=false;
+function startTower(){
+ towerSolved=[false,false,false,false,false];towerActive=-1;showView("tower");
+ document.getElementById("bridgeScene").classList.remove("open");document.getElementById("ship").classList.remove("go");
+ document.querySelectorAll(".hotspot").forEach((h,i)=>{h.classList.remove("done");h.textContent=i+1});
+ document.getElementById("towerKeys").innerHTML=Array.from({length:5},(_,i)=>`<div id="tk${i}" class="keyslot">${svg.key}</div>`).join("");
+ document.getElementById("towerProg").textContent="KEYS 0 / 5";document.getElementById("towerSpeech").textContent="Choose any glowing number to start the mission.";
+ document.getElementById("towerEmpty").style.display="grid";document.getElementById("towerTaskBox").style.display="none";
+}
+function openTowerTask(i){
+ if(towerSolved[i]){toast("This key is already yours.");return}
+ towerActive=i;towerAnswered=false;document.getElementById("towerEmpty").style.display="none";document.getElementById("towerTaskBox").style.display="block";
+ const t=towerTasks[i];document.getElementById("towerQ").textContent=t[0];const box=document.getElementById("towerAnswers");box.innerHTML="";
+ t[1].forEach((x,j)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+j)+". "+x;b.onclick=()=>answerTower(j,b);box.appendChild(b)});
+ document.getElementById("towerFeedback").style.display="none";document.getElementById("towerNext").style.display="none";document.getElementById("towerSpeech").textContent="Solve the challenge to earn a key."
+}
+function answerTower(i,b){
+ if(towerAnswered)return;const t=towerTasks[towerActive];
+ if(i===t[2]){
+   towerAnswered=true;b.classList.add("correct");towerSolved[towerActive]=true;document.querySelectorAll(".hotspot")[towerActive].classList.add("done");document.querySelectorAll(".hotspot")[towerActive].textContent="✓";
+   document.getElementById("tk"+towerActive).classList.add("on");document.getElementById("towerFeedback").textContent="Tip: "+t[3];document.getElementById("towerFeedback").style.display="block";document.getElementById("towerNext").style.display="inline-block";
+   document.getElementById("towerProg").textContent=`KEYS ${towerSolved.filter(Boolean).length} / 5`;document.getElementById("towerSpeech").textContent="Great! You found another key.";sfx("good")
+ } else {b.classList.add("wrong");document.getElementById("towerSpeech").textContent="Try again. You can do it.";sfx("wrong");setTimeout(()=>b.classList.remove("wrong"),500)}
+}
+function closeTowerTask(){
+ document.getElementById("towerTaskBox").style.display="none";document.getElementById("towerEmpty").style.display="grid";
+ if(towerSolved.every(Boolean)){document.getElementById("towerEmpty").textContent="All five keys are ready. Watch the bridge open.";setTimeout(()=>{document.getElementById("bridgeScene").classList.add("open");document.getElementById("ship").classList.add("go");document.getElementById("towerSpeech").textContent="The bridge is opening. The ship can pass.";setTimeout(()=>{localStorage.setItem("towerBadge","earned");modal("TOWER BRIDGE BADGE","You found all five keys and opened the bridge.",svg.bridge)},5000)},400)}
+ else document.getElementById("towerEmpty").textContent="Great. Choose another glowing secret spot."
+}
+
+/* Bus */
+const busQs=[
+ ["Which famous London clock is next to the Houses of Parliament?",["Big Ben","Tower Bridge","The Shard"],0,"Big Ben is the famous nickname connected with the clock tower at the Palace of Westminster."],
+ ["What colour are traditional London double-decker buses?",["Green","Red","Purple"],1,"The classic London double-decker bus is famous for its bright red colour."],
+ ["Which river runs through London?",["The Thames","The Nile","The Seine"],0,"The River Thames runs through London."],
+ ["What is the London Eye?",["A castle","A giant observation wheel","A railway station"],1,"The London Eye is a giant observation wheel."],
+ ["Which of these is a famous London bridge?",["Golden Gate Bridge","Tower Bridge","Brooklyn Bridge"],1,"Tower Bridge is one of London’s best-known landmarks."]
+];
+let bi=0,bscore=0,banswered=false;
+const busPos=[["18%","28%"],["68%","29%"],["68%","57%"],["21%","64%"],["46%","75%"]];
+function startBus(){showView("busview");bi=0;bscore=0;banswered=false;for(let i=1;i<=5;i++)document.getElementById("bs"+i).classList.remove("done");document.getElementById("busIcon").style.left="12%";document.getElementById("busIcon").style.top="39%";renderBus()}
+function renderBus(){
+ const q=busQs[bi];document.getElementById("busProg").textContent=`STOP ${bi+1} / 5`;document.getElementById("busQ").textContent=q[0];document.getElementById("busAnswers").innerHTML="";
+ q[1].forEach((x,j)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+j)+". "+x;b.onclick=()=>answerBus(j,b);document.getElementById("busAnswers").appendChild(b)});
+ document.getElementById("busFeedback").style.display="none";document.getElementById("busNext").style.display="none";document.getElementById("busStars").textContent=Array.from({length:5},(_,i)=>i<bscore?"★":"☆").join(" ");banswered=false
+}
+function answerBus(i,b){
+ if(banswered)return;banswered=true;const q=busQs[bi],buttons=[...document.querySelectorAll("#busAnswers .answer")];buttons[q[2]].classList.add("correct");
+ if(i===q[2]){bscore++;sfx("good");document.getElementById("busSpeech").textContent="Great answer. Next stop."}else{b.classList.add("wrong");sfx("wrong");document.getElementById("busSpeech").textContent="Good try. Now you know it."}
+ document.getElementById("busFeedback").textContent="Tip: "+q[3];document.getElementById("busFeedback").style.display="block";document.getElementById("busNext").style.display="inline-block";document.getElementById("busNext").textContent=bi===4?"FINISH TOUR":"NEXT STOP";
+ document.getElementById("bs"+(bi+1)).classList.add("done");document.getElementById("busIcon").style.left=busPos[bi][0];document.getElementById("busIcon").style.top=busPos[bi][1];document.getElementById("busStars").textContent=Array.from({length:5},(_,k)=>k<bscore?"★":"☆").join(" ")
+}
+function nextBus(){if(bi===4){localStorage.setItem("busBadge","earned");modal("BUS TOUR BADGE",`You completed the route with ${bscore}/5 correct answers.`,svg.bus);return}bi++;renderBus()}
+
+/* Memory */
+const memItems=[
+ ["bus",matchArt.bus,"DOUBLE-DECKER"],["bridge",matchArt.bridge,"TOWER BRIDGE"],["eye",matchArt.eye,"LONDON EYE"],
+ ["crown",matchArt.crown,"ROYAL CROWN"],["phone",matchArt.phone,"PHONE BOX"],["tea",matchArt.tea,"ENGLISH TEA"]
+];
+let mfirst=null,mlock=false,mmatched=0;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startMemory(){
+ showView("memory");mfirst=null;mlock=false;mmatched=0;document.getElementById("memoryProg").textContent="PAIRS 0 / 6";document.getElementById("memorySpeech").textContent="Fox Guide says: find two matching London pictures. Each pair lights one cabin!";document.getElementById("wheel").classList.remove("spin");document.querySelectorAll(".cabin").forEach(c=>c.classList.remove("on"));
+ const deck=shuffle([...memItems,...memItems].map((x,i)=>({id:x[0],art:x[1],label:x[2],u:i+Math.random()})));const grid=document.getElementById("memoryGrid");grid.innerHTML="";
+ deck.forEach(x=>{const c=document.createElement("div");c.className="mem";c.dataset.id=x.id;c.innerHTML=`<div class="mem-inner"><div class="mem-face mem-front"></div><div class="mem-face mem-back"><div style="width:75%;max-height:75px">${x.art}</div><strong>${x.label}</strong></div></div>`;c.onclick=()=>flipMem(c);grid.appendChild(c)})
+}
+function flipMem(c){
+ if(mlock||c.classList.contains("flip")||c.classList.contains("matched"))return;c.classList.add("flip");sfx("click");
+ if(!mfirst){mfirst=c;document.getElementById("memorySpeech").textContent="Now find its pair.";return}
+ if(mfirst.dataset.id===c.dataset.id){const a=mfirst;mfirst=null;mlock=true;setTimeout(()=>{a.classList.add("matched");c.classList.add("matched");mmatched++;document.querySelectorAll(".cabin")[mmatched-1].classList.add("on");document.getElementById("memoryProg").textContent=`PAIRS ${mmatched} / 6`;document.getElementById("memorySpeech").textContent=mmatched<6?"Great match. Keep going.":"All cabins are shining.";sfx("good");mlock=false;if(mmatched===6){document.getElementById("wheel").classList.add("spin");setTimeout(()=>{localStorage.setItem("londonEyeBadge","earned");modal("LONDON EYE BADGE","You matched every pair and lit up the London Eye.",svg.eye)},750)}},260)}
+ else{const a=mfirst;mfirst=null;mlock=true;sfx("wrong");document.getElementById("memorySpeech").textContent="Not this pair. Try again.";setTimeout(()=>{a.classList.remove("flip");c.classList.remove("flip");mlock=false},650)}
+}
+
+/* Passport */
+function openPassport(){const p=progress();if(p.tower&&p.bus&&p.eye){showView("passport");const n=localStorage.getItem("explorerName");if(n)document.getElementById("explorerName").textContent=n;confetti();sfx("win")}else toast("Collect all three badges to unlock the passport.")}
+function setName(){const n=prompt("Type the explorer's name:",localStorage.getItem("explorerName")||"");if(n&&n.trim()){localStorage.setItem("explorerName",n.trim());document.getElementById("explorerName").textContent=n.trim();toast("Passport updated.")}}
+function newJourney(){["towerBadge","busBadge","londonEyeBadge"].forEach(k=>localStorage.removeItem(k));showView("hub");toast("A new London journey has started.")}
+renderHub();startMemory();
+</script>
+</body>
+</html>

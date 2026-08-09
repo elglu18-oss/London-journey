@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tower Bridge Adventure — London Journey</title>
+<style>
+:root{
+  --navy:#0b2f6b; --blue:#39a7f4; --red:#e72732; --cream:#fff7e5;
+  --gold:#ffc83d; --green:#48b85c; --ink:#173b67; --shadow:0 18px 42px rgba(23,59,103,.22);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;font-family:Trebuchet MS,Arial,sans-serif;color:var(--ink);
+  background:
+radial-gradient(circle at 12% 11%,rgba(255,255,255,.9) 0 2%,transparent 2.2%),
+linear-gradient(#67cdfb 0 55%,#e7f8ff 55% 68%,#a8db80 68% 100%);overflow-x:hidden
+}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-4}
+.cloud{position:absolute;background:#fff;border-radius:999px;opacity:.9;filter:drop-shadow(0 4px 5px rgba(0,0,0,.08))}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.c1{width:170px;height:48px;top:80px;left:-190px;animation:drift 29s linear infinite}
+.c1:before{width:78px;height:78px;left:22px;top:-37px}.c1:after{width:94px;height:94px;right:10px;top:-52px}
+.c2{width:125px;height:38px;top:190px;left:-150px;animation:drift 36s 8s linear infinite}
+.c2:before{width:58px;height:58px;left:18px;top:-27px}.c2:after{width:72px;height:72px;right:6px;top:-38px}
+@keyframes drift{to{transform:translateX(calc(100vw + 420px))}}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px clamp(14px,4vw,46px) 8px;position:relative;z-index:4}
+.back,.sound{
+  border:0;border-radius:17px;background:rgba(255,247,229,.96);color:var(--navy);font-weight:1000;padding:11px 15px;box-shadow:var(--shadow);cursor:pointer
+}
+.brand{text-align:center;line-height:.92}
+.brand .top{font-size:clamp(18px,2vw,28px);font-weight:1000}
+.brand .big{display:block;font-size:clamp(40px,6.7vw,82px);font-weight:1000;color:var(--blue);text-shadow:0 4px 0 #fff,0 7px 0 rgba(0,70,130,.14)}
+.brand .sub{font-size:clamp(14px,1.7vw,21px);font-weight:900;margin-top:9px}
+main{width:min(1440px,96vw);margin:10px auto 34px;display:grid;grid-template-columns:minmax(520px,1.5fr) minmax(380px,.92fr);gap:22px;position:relative;z-index:2}
+.panel{background:rgba(255,247,229,.95);border:6px solid #fff;border-radius:32px;box-shadow:var(--shadow)}
+.scene{
+position:relative;min-height:680px;overflow:hidden;padding:18px;
+background:
+radial-gradient(circle at 80% 12%,rgba(255,255,255,.82) 0 7%,transparent 7.4%),
+linear-gradient(#bdeeff 0 60%,#58b8e8 60% 100%)
+}
+.scene:before{content:"LONDON SECRET MISSION";position:absolute;left:18px;top:16px;background:#e72d3a;color:#fff;border:4px solid #fff;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:1000;letter-spacing:.7px;box-shadow:0 5px 12px rgba(0,0,0,.14);z-index:10}
+.scene:after{content:"✦  ✧  ✦";position:absolute;right:22px;top:18px;color:#fff6a6;font-size:25px;font-weight:1000;letter-spacing:8px;z-index:8}
+.scene h2{text-align:center;margin:0;color:var(--navy);font-size:25px}
+.river{position:absolute;left:0;right:0;bottom:0;height:31%;background:linear-gradient(#5fc7ef,#2789c4);border-top:8px solid rgba(255,255,255,.65)}
+.river:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(170deg,transparent 0 38px,rgba(255,255,255,.18) 39px 44px)}
+.bridge{position:absolute;left:7%;right:7%;top:24%;height:48%;z-index:3}
+.tower{position:absolute;bottom:25%;width:150px;height:300px;background:linear-gradient(90deg,#e8e9e1,#cfd3ce 50%,#f5f4ec);border:7px solid #fff;box-shadow:0 10px 26px rgba(0,0,0,.18);border-radius:9px}
+.tower.left{left:4%}.tower.right{right:4%}
+.tower:before,.tower:after{content:"";position:absolute;top:-42px;width:48px;height:58px;background:#e3e5df;border:6px solid #fff;border-bottom:0}
+.tower:before{left:14px}.tower:after{right:14px}
+.roof{position:absolute;left:50%;top:-68px;transform:translateX(-50%);width:96px;height:72px;background:linear-gradient(#64a9d8,#2f76a9);clip-path:polygon(50% 0,100% 45%,88% 100%,12% 100%,0 45%);filter:drop-shadow(0 4px 0 #fff)}
+.window{position:absolute;width:28px;height:42px;background:#72c8f2;border:4px solid #fff;border-radius:12px 12px 5px 5px}
+.w1{left:22px;top:78px}.w2{right:22px;top:78px}.w3{left:22px;top:165px}.w4{right:22px;top:165px}
+.walk{position:absolute;left:calc(4% + 145px);right:calc(4% + 145px);top:82px;height:34px;background:#61a8d4;border:6px solid #fff;border-radius:8px}
+.roadL,.roadR{position:absolute;bottom:27%;height:55px;width:32%;background:#5e7187;border:6px solid #fff;transform-origin:center bottom;transition:1.2s cubic-bezier(.2,.8,.2,1);z-index:4}
+.roadL{left:22%}.roadR{right:22%}
+.bridge.open .roadL{transform:rotate(-33deg)} .bridge.open .roadR{transform:rotate(33deg)}
+.cable{position:absolute;top:100px;height:4px;background:#e9edf3;transform-origin:left center}
+.keybar{position:absolute;left:50%;top:15%;transform:translateX(-50%);display:flex;gap:8px;z-index:7}
+.key{
+width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#e5e8ee;border:4px solid #fff;
+box-shadow:0 5px 12px rgba(0,0,0,.12);font-size:24px;filter:grayscale(1);opacity:.55;transition:.3s
+}
+.key.on{background:linear-gradient(#fff17b,#f4b20b);filter:none;opacity:1;transform:scale(1.13) rotate(-8deg);box-shadow:0 0 0 4px rgba(255,255,255,.6),0 0 22px rgba(255,200,61,.75)}
+.key.on{background:linear-gradient(#ffe36e,#f4af00);filter:none;opacity:1;transform:scale(1.08)}
+.hotspot{
+position:absolute;z-index:8;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;
+background:radial-gradient(circle,#fff 0 48%,#fff5ba 49% 100%);border:5px solid var(--gold);
+box-shadow:0 0 0 7px rgba(255,200,61,.26),0 0 25px rgba(255,220,65,.8),0 8px 16px rgba(0,0,0,.18);
+font-size:27px;font-weight:1000;color:var(--navy);cursor:pointer;animation:pulse 1.5s infinite
+}
+.hotspot.done{background:var(--green);border-color:#fff;color:#fff;animation:none}
+.object-hot{
+  width:58px;height:58px;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(237,244,252,.82));
+  border:3px solid rgba(255,255,255,.96);
+  box-shadow:
+    0 8px 0 rgba(26,72,110,.16),
+    0 12px 18px rgba(0,0,0,.19),
+    inset 0 3px 4px rgba(255,255,255,.95),
+    inset 0 -4px 5px rgba(64,94,120,.10);
+  font-size:25px;opacity:.94;animation:hiddenGlow 2.1s ease-in-out infinite;
+  transform:translateZ(0)
+}
+.object-hot:hover{opacity:1;transform:scale(1.18) rotate(-5deg);box-shadow:0 0 0 5px rgba(255,210,50,.32),0 0 25px rgba(255,210,50,.85)}
+.object-hot span{filter:drop-shadow(0 2px 1px rgba(0,0,0,.12))}
+.object-hot svg{
+  width:86%;height:86%;display:block;
+  filter:drop-shadow(0 6px 4px rgba(0,0,0,.24)) drop-shadow(0 1px 0 rgba(255,255,255,.85));
+  transform:perspective(160px) rotateX(6deg) rotateY(-7deg);
+  transition:.22s transform,.22s filter
+}
+.object-hot:hover svg{
+  transform:perspective(160px) rotateX(0deg) rotateY(0deg) scale(1.08);
+  filter:drop-shadow(0 9px 6px rgba(0,0,0,.28)) drop-shadow(0 1px 0 rgba(255,255,255,.9))
+}
+.object-hot.h2 svg{height:95%}.object-hot.h4 svg{width:96%}
+.object-hot.h2{color:#e22b38;background:rgba(255,244,236,.86)}
+.object-hot.h4{font-size:11px;color:#fff;background:#e32b38;font-weight:1000;border-radius:12px}
+.object-hot.h5{color:#7a43cc}
+.object-hot.found-object{opacity:1;background:#e8f8e9;border-color:#fff;box-shadow:0 0 0 5px rgba(72,184,92,.28),0 6px 14px rgba(0,0,0,.14)}
+.object-hot.found-object:after{content:"★";position:absolute;right:-9px;top:-12px;width:26px;height:26px;border-radius:50%;background:#ffc83d;color:#8d5d00;border:3px solid #fff;display:grid;place-items:center;font-size:14px;box-shadow:0 4px 8px rgba(0,0,0,.14)}
+@keyframes hiddenGlow{50%{box-shadow:0 0 0 4px rgba(255,211,65,.16),0 6px 15px rgba(0,0,0,.14);opacity:1}}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.h1{left:16%;top:37%}.h2{right:16%;top:31%}.h3{left:46%;top:25%}.h4{left:37%;top:54%}.h5{right:29%;top:50%}
+.boat{position:absolute;bottom:7%;left:-160px;font-size:95px;z-index:5;filter:drop-shadow(0 9px 7px rgba(0,0,0,.2));transition:5s linear}
+.boat.go{left:calc(100% + 120px)}
+.fox{
+position:absolute;left:18px;bottom:14px;font-size:78px;z-index:7;filter:drop-shadow(0 8px 6px rgba(0,0,0,.15));
+animation:bob 2.3s ease-in-out infinite;background:#fff4d4;border:4px solid #fff;border-radius:50%;width:86px;height:86px;
+display:grid;place-items:center
+}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-2deg)}}
+.speech{position:absolute;left:108px;right:18px;bottom:28px;background:#fff;border:3px solid #ead9b5;border-radius:20px;padding:12px 15px;font-weight:1000;min-height:60px;z-index:7}
+.task{padding:20px}
+.tasktop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.progress{background:var(--blue);color:#fff;border-radius:16px;padding:10px 15px;font-weight:1000;box-shadow:0 6px 0 #237ebd}
+.hint{font-weight:1000}
+.card{
+background:
+radial-gradient(circle at 94% 8%,rgba(255,221,83,.28) 0 8%,transparent 8.4%),
+#fff;border-radius:25px;padding:22px;box-shadow:0 10px 23px rgba(21,52,90,.12);min-height:500px;
+border:3px solid rgba(255,255,255,.8)
+}
+.secret{font-weight:1000;color:var(--blue);font-size:14px;letter-spacing:.7px}
+.q{font-size:clamp(25px,3vw,37px);font-weight:1000;line-height:1.08;color:var(--navy);margin:8px 0 18px}
+.options{display:grid;gap:11px}
+.opt{border:4px solid #e6edf5;background:#f8fcff;border-radius:18px;padding:13px 14px;font-size:18px;font-weight:1000;text-align:left;color:var(--navy);cursor:pointer;transition:.2s}
+.opt:hover{transform:translateY(-2px);border-color:#9dd8ff}.opt.correct{background:#e7f8e9;border-color:var(--green)}.opt.wrong{background:#ffe7ea;border-color:var(--red)}
+.explain{display:none;margin-top:14px;padding:12px 14px;border-radius:15px;background:#fff1c1;font-weight:900}
+.next{display:none;margin-top:15px;border:0;border-radius:18px;padding:12px 22px;background:linear-gradient(#3eb4ff,#2088d3);color:#fff;font-size:18px;font-weight:1000;box-shadow:0 6px 0 #176ca9;cursor:pointer}
+.empty{display:grid;place-items:center;min-height:350px;text-align:center;font-weight:1000;color:#6f8094;font-size:20px}
+.badge{position:fixed;inset:0;background:rgba(8,28,58,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:30}
+.badge.show{display:flex}
+.modal{width:min(600px,94vw);text-align:center;background:linear-gradient(#fffdf2,#fff1be);border:8px solid #fff;border-radius:32px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.modal .medal{font-size:110px;animation:pop .7s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.2) rotate(-18deg)}to{transform:scale(1)}}
+.modal h2{font-size:40px;color:var(--blue);margin:4px 0 8px}.modal p{font-size:20px;font-weight:900}
+.btn{border:0;border-radius:17px;padding:12px 21px;background:var(--navy);color:#fff;font-weight:1000;font-size:17px;cursor:pointer}
+.confetti{position:fixed;width:11px;height:18px;top:-30px;z-index:40;border-radius:3px;animation:fall 2.5s linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(720deg)}}
+@media(max-width:960px){main{grid-template-columns:1fr}.task{order:-1}.scene{min-height:620px}}
+@media(max-width:580px){.back{display:none}.scene{min-height:560px}.tower{width:110px;height:245px}.walk{left:calc(4% + 105px);right:calc(4% + 105px)}.fox{font-size:62px}.speech{left:88px}.hotspot{width:52px;height:52px;font-size:22px}}
+</style>
+</head>
+<body>
+<div class="sky"><div class="cloud c1"></div><div class="cloud c2"></div></div>
+
+<header>
+  <button class="back" onclick="goHome()">← OUR JOURNEY</button>
+  <div class="brand">
+    <span class="top">ADVENTURE</span>
+    <span class="big">TOWER BRIDGE</span>
+    <div class="sub">Find 5 secret keys and open the bridge!</div>
+  </div>
+  <button id="soundBtn" class="sound" onclick="toggleSound()">🔊 SOUND</button>
+</header>
+
+<main>
+  <section class="panel scene">
+    <h2 style="margin-top:40px">🔎 FIND 5 HIDDEN LONDON OBJECTS</h2>
+    <div style="position:absolute;left:50%;top:92px;transform:translateX(-50%);z-index:9;background:#fff8e5;border:4px solid #fff;border-radius:16px;padding:7px 13px;font-weight:1000;box-shadow:0 6px 14px rgba(0,0,0,.12);white-space:nowrap">🗺️ Crown • Phone • Key • Bus • Letter</div>
+    <div class="keybar">
+      <div class="key" id="k1">🔑</div><div class="key" id="k2">🔑</div><div class="key" id="k3">🔑</div><div class="key" id="k4">🔑</div><div class="key" id="k5">🔑</div>
+    </div>
+    <div id="bridge" class="bridge">
+      <div class="tower left"><div class="roof"></div><div class="window w1"></div><div class="window w2"></div><div class="window w3"></div><div class="window w4"></div></div>
+      <div class="tower right"><div class="roof"></div><div class="window w1"></div><div class="window w2"></div><div class="window w3"></div><div class="window w4"></div></div>
+      <div class="walk"></div><div class="roadL"></div><div class="roadR"></div>
+    </div>
+    <div class="hotspot h1 object-hot" id="h1" onclick="openSecret(0)" title="Find the crown"><svg viewBox="0 0 80 70" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff39a"/><stop offset=".45" stop-color="#ffd13d"/><stop offset="1" stop-color="#d89400"/></linearGradient><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd85b"/><stop offset="1" stop-color="#c77b00"/></linearGradient></defs><path d="M10 50 6 18l22 15L40 9l12 24 22-15-5 32Z" fill="url(#cg)" stroke="#9b6500" stroke-width="4"/><path d="M13 55h54v9H13z" rx="4" fill="url(#cb)" stroke="#9b6500" stroke-width="3"/><path d="M15 24 27 34M59 27 50 35" stroke="#fff9cf" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="39" r="4" fill="#e62f3c"/><circle cx="52" cy="39" r="4" fill="#4a9ee8"/></svg></div>
+    <div class="hotspot h2 object-hot" id="h2" onclick="openSecret(1)" title="Find the red telephone box"><svg viewBox="0 0 70 90" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5b67"/><stop offset=".45" stop-color="#df2938"/><stop offset="1" stop-color="#9d1420"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9fbff"/><stop offset=".55" stop-color="#bceaff"/><stop offset="1" stop-color="#79bddf"/></linearGradient></defs><rect x="14" y="10" width="42" height="72" rx="5" fill="url(#pg)" stroke="#8f1620" stroke-width="4"/><path d="M11 16h48L52 5H18Z" fill="url(#pg)" stroke="#8f1620" stroke-width="4"/><rect x="20" y="23" width="30" height="13" rx="2" fill="#fff8e8"/><text x="35" y="32" text-anchor="middle" font-size="7" font-weight="900" fill="#173664">TELEPHONE</text><g fill="url(#glass)"><rect x="20" y="42" width="12" height="14"/><rect x="38" y="42" width="12" height="14"/><rect x="20" y="61" width="12" height="14"/><rect x="38" y="61" width="12" height="14"/></g><path d="M18 14v62" stroke="#ff7a83" stroke-width="3" opacity=".75"/></svg></div>
+    <div class="hotspot h3 object-hot" id="h3" onclick="openSecret(2)" title="Find the golden key"><svg viewBox="0 0 90 70" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff6a1"/><stop offset=".45" stop-color="#ffd447"/><stop offset="1" stop-color="#b97700"/></linearGradient></defs><circle cx="27" cy="28" r="16" fill="url(#kg)" stroke="#a86d00" stroke-width="6"/><circle cx="27" cy="28" r="6" fill="#fff7db"/><path d="M40 39 72 62M61 54l8-10M68 59l8-10" fill="none" stroke="url(#kg)" stroke-width="9" stroke-linecap="round"/><path d="M18 18c5-5 11-6 16-3" fill="none" stroke="#fff9d6" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="hotspot h4 object-hot" id="h4" onclick="openSecret(3)" title="Find the London bus"><svg viewBox="0 0 100 75" aria-hidden="true"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5964"/><stop offset=".48" stop-color="#df2938"/><stop offset="1" stop-color="#9b1520"/></linearGradient><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9fbff"/><stop offset="1" stop-color="#9fd6ef"/></linearGradient></defs><rect x="9" y="9" width="82" height="53" rx="8" fill="url(#bg)" stroke="#8e1720" stroke-width="4"/><g fill="url(#wg)"><rect x="18" y="17" width="17" height="14" rx="2"/><rect x="41" y="17" width="17" height="14" rx="2"/><rect x="64" y="17" width="17" height="14" rx="2"/><rect x="18" y="37" width="17" height="13" rx="2"/><rect x="41" y="37" width="17" height="13" rx="2"/><rect x="64" y="37" width="17" height="13" rx="2"/></g><path d="M15 14h63" stroke="#ff7b83" stroke-width="3" opacity=".7"/><circle cx="27" cy="64" r="8" fill="#25384e"/><circle cx="73" cy="64" r="8" fill="#25384e"/><circle cx="27" cy="64" r="3" fill="#9cb0bf"/><circle cx="73" cy="64" r="3" fill="#9cb0bf"/></svg></div>
+    <div class="hotspot h5 object-hot" id="h5" onclick="openSecret(4)" title="Find the secret letter"><svg viewBox="0 0 90 70" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf1"/><stop offset=".6" stop-color="#fff2c7"/><stop offset="1" stop-color="#d8c08b"/></linearGradient></defs><rect x="8" y="10" width="74" height="50" rx="6" fill="url(#lg)" stroke="#a98c5c" stroke-width="4"/><path d="M10 14 45 40 80 14" fill="#fffdf5" stroke="#a98c5c" stroke-width="4"/><path d="M14 16 42 37" stroke="#fff" stroke-width="3" opacity=".75"/><circle cx="45" cy="43" r="9" fill="#d92d3b"/><path d="m40 43 4 4 7-9" fill="none" stroke="#fff" stroke-width="3"/></svg></div>
+    <div class="river"></div><div id="boat" class="boat">🚢</div>
+    <div class="fox">🦊</div>
+    <div id="speech" class="speech">Detective Fox needs your help! Search the bridge scene for 5 hidden London objects. Each one unlocks an English challenge. 🔎</div>
+  </section>
+
+  <section class="panel task">
+    <div class="tasktop"><div id="progress" class="progress">KEYS 0 / 5</div><div class="hint">🗝️ Explore the bridge</div></div>
+    <div class="card">
+      <div id="empty" class="empty">Choose any glowing number on Tower Bridge to begin the adventure.</div>
+      <div id="taskBox" style="display:none">
+        <div class="secret">SECRET CHALLENGE</div>
+        <div id="question" class="q"></div>
+        <div id="options" class="options"></div>
+        <div id="explain" class="explain"></div>
+        <button id="next" class="next" onclick="closeTask()">BACK TO THE BRIDGE →</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="badge" class="badge">
+  <div class="modal">
+    <div class="medal">🌉🏅</div>
+    <h2>TOWER BRIDGE BADGE!</h2>
+    <p>You found all 5 keys, opened the bridge and helped the ship pass!</p>
+    <button class="btn" onclick="finish()">CONTINUE JOURNEY →</button>
+  </div>
+</div>
+
+<script>
+const tasks=[
+ {q:"Choose the correct sentence.",a:["The bridge is over the river.","The bridge is under the river.","The bridge is in the river."],c:0,e:"We use OVER because the bridge crosses above the river."},
+ {q:"Which word best describes Tower Bridge?",a:["tiny","famous","boring"],c:1,e:"Tower Bridge is one of London’s most famous landmarks."},
+ {q:"Complete the phrase: We can ___ the bridge.",a:["cross","drink","wear"],c:0,e:"We CROSS a bridge when we go from one side to the other."},
+ {q:"Which sentence is correct?",a:["There is two towers.","There are two towers.","There are a tower."],c:1,e:"Two towers = plural, so we use THERE ARE."},
+ {q:"What happens when a large ship needs to pass?",a:["The bridge opens.","The bridge disappears.","The river stops."],c:0,e:"The bascules of Tower Bridge can lift so tall ships can pass."}
+];
+let solved=[false,false,false,false,false],active=-1,answered=false,soundOn=true;
+function openSecret(i){
+  if(solved[i]){sfx('click');document.getElementById('speech').textContent='You already found this key! Choose another secret spot. 🔎';return}
+  active=i;answered=false;
+  document.getElementById('empty').style.display='none';document.getElementById('taskBox').style.display='block';
+  document.getElementById('question').textContent=tasks[i].q;
+  const box=document.getElementById('options');box.innerHTML='';
+  tasks[i].a.forEach((t,j)=>{const b=document.createElement('button');b.className='opt';b.textContent=String.fromCharCode(65+j)+'. '+t;b.onclick=()=>choose(j,b);box.appendChild(b)});
+  document.getElementById('explain').style.display='none';document.getElementById('next').style.display='none';
+  document.getElementById('speech').textContent=`Secret ${i+1}! Solve the challenge to earn a key. 🔑`;sfx('click')
+}
+function choose(i,b){
+  if(answered)return;
+  const t=tasks[active], buttons=[...document.querySelectorAll('.opt')];
+  if(i===t.c){
+    answered=true;b.classList.add('correct');buttons.forEach(x=>x.disabled=true);
+    solved[active]=true;document.getElementById('h'+(active+1)).classList.add('done');document.getElementById('h'+(active+1)).classList.add('found-object');
+    document.getElementById('k'+(active+1)).classList.add('on');
+    document.getElementById('explain').textContent='💡 '+t.e;document.getElementById('explain').style.display='block';
+    document.getElementById('next').style.display='inline-block';
+    document.getElementById('speech').textContent=['Great! First key found! 🔑','Brilliant! Another key! ⭐','Three keys! Keep going! 🚀','Almost there — one more! 🌉','All keys found! The bridge is ready! 🏆'][solved.filter(Boolean).length-1];
+    document.getElementById('progress').textContent=`KEYS ${solved.filter(Boolean).length} / 5`;sfx('good')
+  } else {
+    b.classList.add('wrong');document.getElementById('speech').textContent='Try again! The fox believes in you. 💪';sfx('wrong');setTimeout(()=>b.classList.remove('wrong'),550)
+  }
+}
+function closeTask(){
+  document.getElementById('taskBox').style.display='none';document.getElementById('empty').style.display='grid';
+  document.getElementById('empty').textContent=solved.every(Boolean)?'All 5 keys are ready! Watch Tower Bridge open! 🌉':'Great! Choose another glowing secret spot.';
+  sfx('click');
+  if(solved.every(Boolean))setTimeout(openBridge,400)
+}
+function openBridge(){
+  document.getElementById('bridge').classList.add('open');document.getElementById('speech').textContent='Tower Bridge is opening! Here comes the ship! 🚢';sfx('bridge');
+  setTimeout(()=>{document.getElementById('boat').classList.add('go');sfx('ship')},1000);
+  setTimeout(win,5200)
+}
+function win(){
+  localStorage.setItem('towerBadge','earned');document.getElementById('badge').classList.add('show');confetti();sfx('win')
+}
+function finish(){window.location.href='index.html'}
+function goHome(){window.location.href='index.html'}
+function toggleSound(){soundOn=!soundOn;document.getElementById('soundBtn').textContent=(soundOn?'🔊':'🔇')+' SOUND';if(soundOn)sfx('click')}
+function confetti(){const cs=['#ffc83d','#e72732','#7c3ad3','#39a7f4','#48b85c'];for(let i=0;i<100;i++){const p=document.createElement('div');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=cs[i%cs.length];p.style.setProperty('--dx',(Math.random()*190-95)+'px');p.style.animationDelay=Math.random()*.7+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),3400)}}
+function sfx(type){
+  if(!soundOn)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+  const ac=window._ac||(window._ac=new A()),now=ac.currentTime;
+  function tone(f,d,v=.04,k='sine',delay=0){const o=ac.createOscillator(),g=ac.createGain();o.type=k;o.frequency.value=f;g.gain.setValueAtTime(v,now+delay);g.gain.exponentialRampToValueAtTime(.001,now+delay+d);o.connect(g);g.connect(ac.destination);o.start(now+delay);o.stop(now+delay+d)}
+  if(type==='click')tone(500,.08,.03,'triangle');
+  if(type==='good'){tone(650,.12);tone(880,.18,.04,'sine',.09)}
+  if(type==='wrong'){tone(220,.12,.03,'sawtooth');tone(175,.16,.02,'sawtooth',.08)}
+  if(type==='bridge'){[330,390,450].forEach((f,i)=>tone(f,.35,.03,'triangle',i*.15))}
+  if(type==='ship'){tone(140,.55,.035,'sine');tone(110,.65,.025,'sine',.12)}
+  if(type==='win'){[523,659,784,1047].forEach((f,i)=>tone(f,.34,.045,'sine',i*.12))}
+}
+</script>
+</body>
+</html>

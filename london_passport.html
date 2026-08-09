@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>London Explorer Passport</title>
+<style>
+:root{
+  --navy:#0b2f6b; --red:#d92632; --gold:#ffc83d; --cream:#fff7e6;
+  --blue:#50bdf4; --purple:#7c3ad3; --green:#48b85c; --ink:#173b67;
+  --shadow:0 22px 56px rgba(23,59,103,.28);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;font-family:Trebuchet MS,Arial,sans-serif;color:var(--ink);
+  background:
+    radial-gradient(circle at 15% 10%,rgba(255,255,255,.18),transparent 23%),
+    linear-gradient(#102d62 0 54%,#173b74 54% 62%,#0d254f 62% 100%);
+  overflow-x:hidden;
+}
+.skyline{position:fixed;left:0;right:0;bottom:0;height:34vh;z-index:-3;background:
+linear-gradient(90deg,transparent 0 6%,#091b3c 6% 12%,transparent 12% 14%,#0a2147 14% 21%,transparent 21% 24%,#081a3b 24% 31%,transparent 31% 34%,#0a2147 34% 41%,transparent 41% 45%,#081a3b 45% 52%,transparent 52% 55%,#0a2147 55% 63%,transparent 63% 66%,#081a3b 66% 73%,transparent 73% 77%,#0a2147 77% 84%,transparent 84% 87%,#081a3b 87% 94%,transparent 94%);
+}
+.star{position:fixed;color:#fff;opacity:.9;animation:twinkle 1.8s infinite alternate}
+@keyframes twinkle{to{opacity:.25;transform:scale(.7)}}
+header{text-align:center;padding:24px 16px 8px;color:#fff}
+header .small{font-size:20px;font-weight:1000;letter-spacing:2px}
+header h1{margin:6px 0 3px;font-size:clamp(46px,8vw,96px);line-height:.9;color:var(--gold);text-shadow:0 5px 0 #fff,0 9px 0 rgba(0,0,0,.2)}
+header p{font-weight:900;font-size:clamp(15px,2vw,22px);margin:10px 0}
+.wrap{width:min(1180px,94vw);margin:10px auto 34px;display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:stretch}
+.passport{
+  position:relative;background:linear-gradient(145deg,#a71929,#d12a3a);border:8px solid #fff;border-radius:34px;
+  box-shadow:var(--shadow);padding:26px;overflow:hidden;min-height:610px;
+}
+.passport:before{content:"";position:absolute;inset:0;background:
+radial-gradient(circle at 20% 20%,rgba(255,255,255,.07) 0 2%,transparent 2.3%),
+radial-gradient(circle at 70% 65%,rgba(255,255,255,.06) 0 1.7%,transparent 2%);
+background-size:44px 44px,52px 52px}
+.cover-title{position:relative;text-align:center;color:#fff}
+.cover-title .crest{font-size:76px}
+.cover-title h2{font-size:42px;line-height:.95;margin:4px 0 4px;color:var(--gold);text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.cover-title .sub{font-size:17px;font-weight:1000;letter-spacing:1px}
+.inner{
+  position:relative;margin-top:20px;background:var(--cream);border-radius:24px;padding:20px;border:5px solid rgba(255,255,255,.8);
+  box-shadow:inset 0 0 0 2px #ead7b3;display:grid;grid-template-columns:1fr 1fr;gap:18px
+}
+.photo{
+  background:linear-gradient(#dff4ff,#fff);border:4px solid #fff;border-radius:20px;box-shadow:0 7px 18px rgba(0,0,0,.12);
+  display:flex;align-items:center;justify-content:center;min-height:230px;font-size:128px
+}
+.details{font-weight:900}
+.details .line{border-bottom:2px dashed #c7b998;padding:8px 0}
+.details .label{display:block;font-size:11px;color:#8a785d;letter-spacing:.8px}
+.details .value{font-size:18px;color:var(--navy)}
+.stamps{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stamp{
+  background:#fff;border:3px dashed #c6b48a;border-radius:18px;padding:12px;text-align:center;font-weight:1000;transform:rotate(-2deg)
+}
+.stamp:nth-child(2){transform:rotate(2deg)} .stamp:nth-child(3){transform:rotate(-1deg)}
+.stamp .ico{font-size:44px}.stamp .txt{font-size:14px;color:var(--navy)}
+.signature{grid-column:1/-1;text-align:right;font-style:italic;font-weight:1000;color:#7b684e;margin-top:2px}
+.side{
+  background:rgba(255,247,230,.97);border:7px solid #fff;border-radius:34px;box-shadow:var(--shadow);padding:24px;text-align:center;
+  display:flex;flex-direction:column;justify-content:center
+}
+.fox{font-size:120px;filter:drop-shadow(0 10px 8px rgba(0,0,0,.18));animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
+.side h3{font-size:34px;color:var(--purple);margin:8px 0}
+.side p{font-size:19px;font-weight:900;line-height:1.35}
+.badges{display:flex;gap:10px;justify-content:center;margin:10px 0 18px}
+.badge{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:34px;background:linear-gradient(#ffe681,#f1b20a);border:4px solid #fff;box-shadow:0 7px 16px rgba(0,0,0,.14)}
+.actions{display:grid;gap:10px}
+.btn{
+  border:0;border-radius:18px;padding:13px 18px;font-weight:1000;font-size:17px;cursor:pointer;color:#fff;
+  background:linear-gradient(#8f4add,#6c2dbd);box-shadow:0 6px 0 #542296
+}
+.btn.red{background:linear-gradient(#f14b56,#d41f2c);box-shadow:0 6px 0 #ad1722}
+.btn.blue{background:linear-gradient(#45b8ff,#218bd7);box-shadow:0 6px 0 #176ba5}
+.confetti{position:fixed;width:11px;height:18px;top:-30px;z-index:20;border-radius:3px;animation:fall 2.7s linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(720deg)}}
+.toast{position:fixed;left:50%;top:15px;transform:translate(-50%,-120px);background:#fff;border-radius:18px;padding:12px 18px;font-weight:1000;color:var(--navy);box-shadow:var(--shadow);z-index:40;transition:.3s}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.passport{min-height:auto}.side{order:-1}}
+@media(max-width:620px){.inner{grid-template-columns:1fr}.stamps{grid-column:1;grid-template-columns:1fr}.signature{grid-column:1}.photo{min-height:180px;font-size:100px}}
+</style>
+</head>
+<body>
+<div class="skyline"></div>
+<div class="star" style="left:10%;top:12%">✦</div>
+<div class="star" style="left:23%;top:20%;animation-delay:.5s">✧</div>
+<div class="star" style="left:76%;top:14%;animation-delay:.8s">✦</div>
+<div class="star" style="left:88%;top:22%;animation-delay:1.1s">✧</div>
+<div id="toast" class="toast"></div>
+
+<header>
+  <div class="small">MISSION COMPLETE</div>
+  <h1>LONDON EXPLORER!</h1>
+  <p>You collected all 3 badges. Your London Passport is ready! 🇬🇧</p>
+</header>
+
+<div class="wrap">
+  <section class="passport">
+    <div class="cover-title">
+      <div class="crest">👑</div>
+      <h2>LONDON PASSPORT</h2>
+      <div class="sub">OFFICIAL YOUNG EXPLORER</div>
+    </div>
+
+    <div class="inner">
+      <div class="photo">🦊</div>
+      <div class="details">
+        <div class="line"><span class="label">NAME</span><span id="nameValue" class="value">Young Explorer</span></div>
+        <div class="line"><span class="label">DESTINATION</span><span class="value">London, United Kingdom</span></div>
+        <div class="line"><span class="label">STATUS</span><span class="value">London Explorer</span></div>
+        <div class="line"><span class="label">BADGES</span><span class="value">3 / 3</span></div>
+        <div class="line"><span class="label">SPECIAL SKILL</span><span class="value">English + Curiosity ✨</span></div>
+      </div>
+
+      <div class="stamps">
+        <div class="stamp"><div class="ico">🌉</div><div class="txt">TOWER BRIDGE<br>COMPLETED</div></div>
+        <div class="stamp"><div class="ico">🚌</div><div class="txt">BUS TOUR<br>COMPLETED</div></div>
+        <div class="stamp"><div class="ico">🎡</div><div class="txt">LONDON EYE<br>COMPLETED</div></div>
+      </div>
+
+      <div class="signature">Approved by Fox Travel Club 🦊</div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="fox">🦊🏆</div>
+    <h3>Brilliant journey!</h3>
+    <p>You explored London, solved challenges and earned every badge.</p>
+    <div class="badges"><div class="badge">🌉</div><div class="badge">🚌</div><div class="badge">🎡</div></div>
+    <div class="actions">
+      <button class="btn blue" onclick="setName()">✍️ ADD MY NAME</button>
+      <button class="btn" onclick="goHome()">🏅 VIEW MY BADGES</button>
+      <button class="btn red" onclick="playAgain()">↻ START A NEW JOURNEY</button>
+    </div>
+  </aside>
+</div>
+
+<script>
+function celebrate(){
+  const cs=['#ffc83d','#e72732','#7c3ad3','#39a7f4','#48b85c'];
+  for(let i=0;i<110;i++){
+    const p=document.createElement('div');p.className='confetti';
+    p.style.left=Math.random()*100+'vw';p.style.background=cs[i%cs.length];
+    p.style.setProperty('--dx',(Math.random()*220-110)+'px');
+    p.style.animationDelay=Math.random()*.9+'s';
+    document.body.appendChild(p);setTimeout(()=>p.remove(),3800)
+  }
+}
+function setName(){
+  const current=localStorage.getItem('explorerName')||'';
+  const name=prompt('Type the explorer’s name:',current);
+  if(name && name.trim()){
+    localStorage.setItem('explorerName',name.trim());
+    document.getElementById('nameValue').textContent=name.trim();
+    toast('✨ Passport updated!')
+  }
+}
+function goHome(){window.location.href='index.html'}
+function playAgain(){
+  ['towerBadge','busBadge','londonEyeBadge','finalShown'].forEach(k=>localStorage.removeItem(k));
+  window.location.href='index.html'
+}
+function toast(t){const x=document.getElementById('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2000)}
+const saved=localStorage.getItem('explorerName');if(saved)document.getElementById('nameValue').textContent=saved;
+celebrate();
+</script>
+</body>
+</html>
